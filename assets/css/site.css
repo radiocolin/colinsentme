@@ -380,8 +380,8 @@
 }
 
 .mail-window {
-  width: 640px;
-  height: 520px;
+  width: 580px;
+  height: 460px;
 }
 
 .mail-window > .gl-window__body {
