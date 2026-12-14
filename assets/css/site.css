@@ -280,7 +280,7 @@
   .site-note {
     right: auto;
     left: 50%;
-    top: 340px;
+    top: 450px;
     bottom: auto;
     translate: -50% 0;
     rotate: none;
@@ -299,7 +299,7 @@
   }
 
   /* No room between the icons and the pixel display: leave the note out. */
-  @media (max-height: 830px) {
+  @media (max-height: 960px) {
     .site-note {
       display: none;
     }
