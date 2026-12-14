@@ -1,27 +1,34 @@
 /* colinsent.me: placement and the app windows. Everything else is Glacier. */
 
 .gl-desktop {
-  padding-left: 128px;
+  /* The content box is the whole desktop above the panel, right of the
+     first icon column, so the proportions below measure the real space. */
+  padding: 0 0 var(--gl-panel-height) 128px;
 }
 
-/* The two headliners open cascaded, Wheelie in front, centred in the open
-   desktop between the icon columns and the widgets. Measured from the
-   desktop's padding edge: the icons end 88px in, the widgets take the
-   right 336px, and the pair is one window plus the 160px step wide. */
+/* The two headliners open cascaded, Wheelie in front, in proportion to the
+   open desktop: the space between the icon columns (which end 88px into the
+   desktop's content box) and the widgets (the right 336px), and between the
+   top and the panel. 5% padding all round; each window is 75% of the open
+   width and 83% of its height, Wheelie stepped 15% across and 7% down. */
 #bayou,
 #wheelie {
-  --free: calc(100% - 88px - 336px);
-  --start: calc(88px + max(0px, (var(--free) - 520px - 160px) / 2));
+  --open-w: calc(100% - 88px - 336px);
+  --open-h: calc(100dvh - var(--gl-panel-height));
+  --start: calc(88px + var(--open-w) * 0.05);
+  --step: calc(var(--open-w) * 0.15);
   justify-self: start;
   align-self: start;
+  width: max(480px, calc(var(--open-w) * 0.75));
+  height: calc(var(--open-h) * 0.83);
 }
 
 #bayou {
-  margin: 20px 0 0 var(--start);
+  margin: calc(var(--open-h) * 0.05) 0 0 var(--start);
 }
 
 #wheelie {
-  margin: 76px 0 0 calc(var(--start) + 160px);
+  margin: calc(var(--open-h) * 0.12) 0 0 calc(var(--start) + var(--step));
 }
 
 .app-window {
@@ -456,6 +463,8 @@
 
   #bayou,
   #wheelie {
+    width: auto;
+    height: auto;
     margin: 0;
     justify-self: stretch;
     align-self: stretch;
