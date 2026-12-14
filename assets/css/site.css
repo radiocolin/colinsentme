@@ -98,6 +98,10 @@
   margin: 0;
 }
 
+.stonefruit-source .gl-button {
+  flex: none;
+}
+
 .notes-window {
   width: 860px;
   height: 600px;
@@ -247,6 +251,12 @@
     bottom: calc(var(--gl-panel-height) + 268px);
     translate: -50% 0;
     rotate: none;
+  }
+
+  .stonefruit-source {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
   }
 
   .site-note .gl-note__text {
