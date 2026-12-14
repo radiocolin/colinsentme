@@ -1,7 +1,7 @@
 # iOS apps, in order. hero: open on the home page, with screenshots.
 - id: bayou
   name: Bayou
-  tagline: get lost in the good stuff
+  tagline: Get lost in the good stuff
   icon: /assets/img/bayou-icon.png
   website: https://bayouapp.space/
   appstore: https://apple.co/4tETTnc
@@ -9,7 +9,7 @@
   hero: true
 - id: wheelie
   name: Wheelie
-  tagline: track every ride
+  tagline: Track every ride
   icon: /assets/img/wheelie-icon.png
   website: https://wheelieapp.com/
   appstore: https://apple.co/4qx0GMA
@@ -17,12 +17,12 @@
   hero: true
 - id: based
   name: Based
-  tagline: real-time scorecards
+  tagline: Real-time scorecards
   icon: /assets/img/based-icon.png
   appstore: https://apple.co/4vlpg6y
 - id: nextfour
   name: Next Four
-  tagline: SEPTA departures, live
+  tagline: SEPTA departures from your stop.
   icon: /assets/img/nextfour-icon.png
   appstore: https://apple.co/4jem5tA
   shots: 3
