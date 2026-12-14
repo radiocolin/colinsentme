@@ -30,3 +30,12 @@ notes?.addEventListener('gl-close', () => {
     document.title = siteTitle;
   }
 });
+
+// Links to other sites open in a new tab, including ones added later
+// (Bluesky posts, links inside notes).
+document.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || !/^https?:$/.test(a.protocol) || a.origin === location.origin) return;
+  a.target = '_blank';
+  a.rel = 'noopener';
+});
