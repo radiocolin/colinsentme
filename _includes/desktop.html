@@ -8,6 +8,7 @@
     <button class="gl-desktop-icon" data-gl-launch="#stonefruit"><img class="gl-icon gl-icon--48" src="{{ '/assets/icons/stonefruit.svg' | relative_url }}" alt=""><span>StoneFruit</span></button>
     <button class="gl-desktop-icon" data-gl-launch="#notes"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/edit.svg' | relative_url }}" alt=""><span>Notes</span></button>
     <button class="gl-desktop-icon" data-gl-launch="#bluesky"><img class="gl-icon gl-icon--48" src="{{ '/assets/icons/bluesky.svg' | relative_url }}" alt=""><span>Bluesky</span></button>
+    <button class="gl-desktop-icon" data-gl-launch="#resume"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/document.svg' | relative_url }}" alt=""><span>Résumé</span></button>
     <button class="gl-desktop-icon" data-gl-dashboard-toggle="#dashboard"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/dashboard.svg' | relative_url }}" alt=""><span>Dashboard</span></button>
     <button class="gl-desktop-icon" data-gl-launch="#utilities"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/folder.svg' | relative_url }}" alt=""><span>Utilities</span></button>
   </nav>
@@ -24,7 +25,7 @@
   {%- capture body %}
     <div class="app-about{% if app.hero %} app-about--hero{% endif %}">
       <div class="app-about__head">
-        <img class="app-about__icon" src="{{ app.icon | relative_url }}" alt="">
+        <img class="app-about__icon" src="{{ app.icon | relative_url }}" alt="" width="84" height="84">
         <div>
           <h2 class="app-about__name">{{ app.name }}</h2>
           <p class="app-about__tagline">{{ app.tagline }}</p>
@@ -37,7 +38,7 @@
       {%- if app.shots %}
       <div class="app-about__shots">
         {%- for i in (1..app.shots) %}
-        <img src="{{ '/assets/img/shots/' | append: app.id | append: '-' | append: i | append: '.webp' | relative_url }}" alt="" loading="lazy">
+        <img src="{{ '/assets/img/shots/' | append: app.id | append: '-' | append: i | append: '.webp' | relative_url }}" alt="" width="400" height="869">
         {%- endfor %}
       </div>
       {%- endif %}
@@ -103,6 +104,26 @@
     <section data-gl-widget="monitor"></section>
   </div>
 
+  {%- capture body %}
+    <div class="gl-pageview">
+      <article class="gl-paper resume">
+{% include resume.html %}
+      </article>
+    </div>
+  {%- endcapture %}
+  {% include window.html id="resume" title="Résumé" icon="/glacier-ui/src/icons/document.svg" body=body class="resume-window" %}
+
+  {%- capture body %}
+    <fieldset class="gl-group appearance">
+      <legend>Color scheme</legend>
+      <label class="gl-check"><input type="radio" name="scheme" value="glacier" data-gl-scheme-select> Glacier</label>
+      <label class="gl-check"><input type="radio" name="scheme" value="graphite" data-gl-scheme-select> Graphite</label>
+      <label class="gl-check"><input type="radio" name="scheme" value="meadow" data-gl-scheme-select> Meadow</label>
+      <label class="gl-check"><input type="radio" name="scheme" value="ember" data-gl-scheme-select> Ember</label>
+    </fieldset>
+  {%- endcapture %}
+  {% include window.html id="appearance" title="Appearance" icon="/glacier-ui/src/icons/appearance.svg" body=body class="appearance-window" %}
+
   <footer class="gl-panel">
     <nav class="gl-menubar gl-panel__start" aria-label="Start">
       <div class="gl-menubar__item">
@@ -115,8 +136,10 @@
           <div class="gl-menu__separator" role="separator"></div>
           <button class="gl-menu__item" role="menuitem" data-gl-launch="#notes"><img src="{{ '/glacier-ui/src/icons/edit.svg' | relative_url }}" alt=""><span>Notes</span></button>
           <button class="gl-menu__item" role="menuitem" data-gl-launch="#bluesky"><img src="{{ '/assets/icons/bluesky.svg' | relative_url }}" alt=""><span>Bluesky</span></button>
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#resume"><img src="{{ '/glacier-ui/src/icons/document.svg' | relative_url }}" alt=""><span>Résumé</span></button>
           <button class="gl-menu__item" role="menuitem" data-gl-launch="#utilities"><img src="{{ '/glacier-ui/src/icons/folder.svg' | relative_url }}" alt=""><span>Utilities</span></button>
           <button class="gl-menu__item" role="menuitem" data-gl-dashboard-toggle="#dashboard"><img src="{{ '/glacier-ui/src/icons/dashboard.svg' | relative_url }}" alt=""><span>Dashboard</span></button>
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#appearance"><img src="{{ '/glacier-ui/src/icons/appearance.svg' | relative_url }}" alt=""><span>Appearance</span></button>
           <div class="gl-menu__separator" role="separator"></div>
           <a class="gl-menu__item" role="menuitem" href="https://github.com/radiocolin"><img src="{{ '/glacier-ui/src/icons/web-browser.svg' | relative_url }}" alt=""><span>GitHub</span></a>
           <a class="gl-menu__item" role="menuitem" href="{{ '/feed.xml' | relative_url }}"><img src="{{ '/glacier-ui/src/icons/web-browser.svg' | relative_url }}" alt=""><span>RSS</span></a>
