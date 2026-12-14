@@ -4,19 +4,28 @@
   padding-left: 128px;
 }
 
-/* The two headliners open side by side, either side of centre. */
+/* The two headliners open cascaded, Wheelie in front, centred in the open
+   desktop between the icon columns and the widgets. Measured from the
+   desktop's padding edge: the icons end 88px in, the widgets take the
+   right 336px, and the pair is one window plus the 160px step wide. */
+#bayou,
+#wheelie {
+  --free: calc(100% - 88px - 336px);
+  --start: calc(88px + max(0px, (var(--free) - 520px - 160px) / 2));
+  justify-self: start;
+  align-self: start;
+}
+
 #bayou {
-  justify-self: end;
-  margin-right: calc(50% + 10px);
+  margin: 20px 0 0 var(--start);
 }
 
 #wheelie {
-  justify-self: start;
-  margin-left: calc(50% + 10px);
+  margin: 76px 0 0 calc(var(--start) + 160px);
 }
 
 .app-window {
-  width: 420px;
+  width: 520px;
 }
 
 /* App windows: icon, name and links, then screenshots. */
@@ -440,23 +449,16 @@
   rotate: 1.5deg;
 }
 
-@media (max-width: 1100px) {
-  /* Too narrow for side by side: the headliners overlap, Wheelie in front,
-     a little left of centre (clear of the corner widgets). */
-  #bayou {
-    justify-self: center;
-    margin: 0 200px 48px 0;
-  }
-
-  #wheelie {
-    justify-self: center;
-    margin: 48px 120px 0 80px;
-  }
-}
-
 @media (max-width: 640px) {
   .gl-desktop {
     padding-left: 0;
+  }
+
+  #bayou,
+  #wheelie {
+    margin: 0;
+    justify-self: stretch;
+    align-self: stretch;
   }
 
   .app-window,
