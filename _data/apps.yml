@@ -21,6 +21,7 @@
   tagline: Real-time scorecards.
   icon: /assets/img/based-icon.png
   appstore: https://apple.co/4vlpg6y
+  shots: 3
 - id: nextfour
   name: Next Four
   tagline: SEPTA departures from your stop.
