@@ -280,7 +280,8 @@
   .site-note {
     right: auto;
     left: 50%;
-    bottom: calc(var(--gl-panel-height) + 268px);
+    top: 340px;
+    bottom: auto;
     translate: -50% 0;
     rotate: none;
   }
@@ -295,5 +296,12 @@
     min-height: 0;
     height: 64px;
     resize: none;
+  }
+
+  /* No room between the icons and the pixel display: leave the note out. */
+  @media (max-height: 830px) {
+    .site-note {
+      display: none;
+    }
   }
 }
