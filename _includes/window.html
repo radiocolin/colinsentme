@@ -1,0 +1,16 @@
+{%- comment -%} A desktop window. id, title, icon, body (captured HTML), class. {%- endcomment -%}
+<section class="gl-window {{ include.class }}" id="{{ include.id }}" data-gl-draggable aria-labelledby="{{ include.id }}-title"{% unless page.open contains include.id %} hidden{% endunless %}>
+  <header class="gl-titlebar">
+    <img class="gl-titlebar__icon" src="{{ include.icon | relative_url }}" alt="">
+    <h1 class="gl-titlebar__title" id="{{ include.id }}-title">{{ include.title }}</h1>
+    <div class="gl-titlebar__buttons">
+      <button class="gl-titlebar__button" data-gl-window="minimize" aria-label="Minimize" title="Minimize"></button>
+      <button class="gl-titlebar__button" data-gl-window="maximize" aria-label="Maximize" title="Maximize"></button>
+      <button class="gl-titlebar__button" data-gl-window="close" aria-label="Close" title="Close"></button>
+    </div>
+  </header>
+  <div class="gl-window__body">
+{{ include.body }}
+  </div>
+  <div class="gl-statusbar"><span class="gl-sizegrip" aria-hidden="true"></span></div>
+</section>

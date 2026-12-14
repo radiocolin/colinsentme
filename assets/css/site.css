@@ -1,0 +1,199 @@
+/* colinsent.me: placement and the app windows. Everything else is Glacier. */
+
+.gl-desktop {
+  padding-left: 128px;
+}
+
+/* The two headliners open side by side, either side of centre. */
+#bayou {
+  justify-self: end;
+  margin-right: calc(50% + 10px);
+}
+
+#wheelie {
+  justify-self: start;
+  margin-left: calc(50% + 10px);
+}
+
+.app-window {
+  width: 420px;
+}
+
+/* App windows: icon, name and links, then screenshots. */
+.app-about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 6px 4px 14px;
+}
+
+.app-about__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.app-about__icon {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  border-radius: 19px;
+  box-shadow: 0 2px 6px rgba(16, 36, 72, 0.3);
+}
+
+.app-about__name {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.app-about__tagline {
+  margin: 2px 0 10px;
+  color: var(--gl-text-muted);
+}
+
+.app-about__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-about__store img {
+  display: block;
+  height: 34px;
+}
+
+.app-about__shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.app-about__shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--gl-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(16, 36, 72, 0.18);
+}
+
+.gl-window a.gl-button {
+  text-decoration: none;
+}
+
+.stonefruit-window {
+  width: 560px;
+}
+
+.stonefruit-source {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 8px 12px;
+}
+
+.stonefruit-source p {
+  margin: 0;
+}
+
+.notes-window {
+  width: 860px;
+  height: 600px;
+}
+
+.notes-window > .gl-window__body,
+.bluesky-window > .gl-window__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.notes-window [data-gl-app="notes"],
+.bluesky-window [data-gl-app="bluesky"] {
+  flex: 1;
+}
+
+.note-header {
+  margin-bottom: 1.2em;
+}
+
+.note-header h1 {
+  margin: 0;
+}
+
+.note-header time {
+  color: var(--gl-text-muted);
+}
+
+.bluesky-window {
+  width: 560px;
+  height: 640px;
+}
+
+.utilities-window {
+  width: 560px;
+}
+
+.utilities__emoji {
+  display: inline-grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.utilities__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 0 12px;
+}
+
+/* The pixel display sits in the desktop's top-right corner. */
+.site-pixels {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+@media (max-width: 1100px) {
+  /* Too narrow for side by side: the headliners overlap, Wheelie in front. */
+  #bayou {
+    justify-self: center;
+    margin: 0 80px 48px 0;
+  }
+
+  #wheelie {
+    justify-self: center;
+    margin: 48px 0 0 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .gl-desktop {
+    padding-left: 0;
+  }
+
+  .app-window,
+  .stonefruit-window,
+  .notes-window,
+  .bluesky-window,
+  .utilities-window {
+    width: auto;
+    height: auto;
+  }
+
+  /* The pixel display joins the home screen, below the icons. */
+  .site-pixels {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: calc(var(--gl-panel-height) + 16px);
+    translate: -50% 0;
+  }
+
+  .gl-desktop:has(> .gl-window[data-gl-draggable]:not([hidden]):not(.is-minimized)) > .site-pixels {
+    display: none;
+  }
+}

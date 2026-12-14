@@ -1,0 +1,3 @@
+[submodule "glacier-ui"]
+	path = glacier-ui
+	url = https://github.com/radiocolin/glacier-ui.git

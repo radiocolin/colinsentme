@@ -1,0 +1,114 @@
+{%- assign posts = site.posts -%}
+<div class="gl-desktop">
+
+  <nav class="gl-desktop__icons" aria-label="Desktop">
+    {%- for app in site.data.apps %}
+    <button class="gl-desktop-icon" data-gl-launch="#{{ app.id }}"><img class="gl-icon gl-icon--48" src="{{ app.icon | relative_url }}" alt=""><span>{{ app.name }}</span></button>
+    {%- endfor %}
+    <button class="gl-desktop-icon" data-gl-launch="#stonefruit"><img class="gl-icon gl-icon--48" src="{{ '/assets/icons/stonefruit.svg' | relative_url }}" alt=""><span>StoneFruit</span></button>
+    <button class="gl-desktop-icon" data-gl-launch="#notes"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/edit.svg' | relative_url }}" alt=""><span>Notes</span></button>
+    <button class="gl-desktop-icon" data-gl-launch="#bluesky"><img class="gl-icon gl-icon--48" src="{{ '/assets/icons/bluesky.svg' | relative_url }}" alt=""><span>Bluesky</span></button>
+    <button class="gl-desktop-icon" data-gl-launch="#utilities"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/folder.svg' | relative_url }}" alt=""><span>Utilities</span></button>
+  </nav>
+
+  <section class="site-pixels" data-gl-widget="pixels" data-gl-title="Tidbyt apps" data-gl-interval="8" data-gl-removable="false">
+    {%- for p in site.data.pixels %}
+    <img src="{{ '/assets/img/tronbyt/' | append: p.file | append: '.webp' | relative_url }}" alt="{{ p.name }}">
+    {%- endfor %}
+  </section>
+
+  {%- for app in site.data.apps %}
+  {%- capture body %}
+    <div class="app-about{% if app.hero %} app-about--hero{% endif %}">
+      <div class="app-about__head">
+        <img class="app-about__icon" src="{{ app.icon | relative_url }}" alt="">
+        <div>
+          <h2 class="app-about__name">{{ app.name }}</h2>
+          <p class="app-about__tagline">{{ app.tagline }}</p>
+          <div class="app-about__links">
+            {%- if app.appstore %}<a class="app-about__store" href="{{ app.appstore }}"><img src="{{ '/assets/img/app-store-badge.svg' | relative_url }}" alt="Download on the App Store"></a>{% endif %}
+            {%- if app.website %}<a class="gl-button" href="{{ app.website }}">Website</a>{% endif %}
+          </div>
+        </div>
+      </div>
+      {%- if app.shots %}
+      <div class="app-about__shots">
+        {%- for i in (1..app.shots) %}
+        <img src="{{ '/assets/img/shots/' | append: app.id | append: '-' | append: i | append: '.webp' | relative_url }}" alt="" loading="lazy">
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </div>
+  {%- endcapture %}
+  {% include window.html id=app.id title=app.name icon=app.icon body=body class="app-window" %}
+  {%- endfor %}
+
+  {%- capture body %}
+    <div data-gl-app="pebble" data-gl-src="{{ '/assets/stonefruit/faces.json' | relative_url }}" data-gl-location="39.9526,-75.1652" data-gl-label="Pebble"></div>
+    <div class="stonefruit-source"><p>StoneFruit lets you run PebbleOS on an Apple Watch, and comes with some fun watch faces.</p><a class="gl-button" href="https://github.com/radiocolin/StoneFruit">GitHub</a></div>
+  {%- endcapture %}
+  {% include window.html id="stonefruit" title="StoneFruit" icon="/assets/icons/stonefruit.svg" body=body class="stonefruit-window" %}
+
+  {%- capture body %}
+    <div data-gl-app="notes">
+      <nav class="gl-notes__list" aria-label="Notes">
+        <ul>
+          {%- for post in posts %}
+          <li><a href="{{ post.url | relative_url }}"{% if post.url == page.url %} aria-current="page"{% endif %}>{{ post.title | escape }} <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time></a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <article class="gl-notes__doc">{% if page.layout == 'post' %}{{ content }}{% endif %}</article>
+    </div>
+  {%- endcapture %}
+  {% include window.html id="notes" title="Notes" icon="/glacier-ui/src/icons/edit.svg" body=body class="notes-window" %}
+
+  {%- capture body %}
+    <div data-gl-app="bluesky" data-gl-handle="colin.hoagie.fun"></div>
+  {%- endcapture %}
+  {% include window.html id="bluesky" title="Bluesky" icon="/assets/icons/bluesky.svg" body=body class="bluesky-window" %}
+
+  {%- capture body %}
+    <div class="gl-listview-frame">
+      <table class="gl-listview utilities__list" aria-label="Utilities">
+        <thead><tr><th style="width: 38%">Name</th><th>Description</th></tr></thead>
+        <tbody>
+          {%- for u in site.data.utilities %}
+          <tr{% if forloop.first %} aria-selected="true"{% endif %} data-github="{{ u.github }}" data-download="{{ u.download }}">
+            <td><span class="gl-listview__label">{% if u.icon %}<img class="gl-icon" src="{{ u.icon | relative_url }}" alt="">{% else %}<span class="gl-icon utilities__emoji" aria-hidden="true">{{ u.emoji }}</span>{% endif %}{{ u.name }}</span></td>
+            <td>{{ u.description }}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="utilities__actions">
+      <a class="gl-button" data-link="github" href="{{ site.data.utilities[0].github }}">GitHub</a>
+      <a class="gl-button" data-link="download" href="{{ site.data.utilities[0].download }}">Download</a>
+    </div>
+  {%- endcapture %}
+  {% include window.html id="utilities" title="Utilities" icon="/glacier-ui/src/icons/folder.svg" body=body class="utilities-window" %}
+
+  <footer class="gl-panel">
+    <nav class="gl-menubar gl-panel__start" aria-label="Start">
+      <div class="gl-menubar__item">
+        <button class="gl-menubar__button" aria-haspopup="menu" aria-expanded="false"><img class="gl-icon" src="{{ '/glacier-ui/src/icons/home.svg' | relative_url }}" alt="">colin</button>
+        <div class="gl-menu" role="menu" hidden>
+          {%- for app in site.data.apps %}
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#{{ app.id }}"><img src="{{ app.icon | relative_url }}" alt=""><span>{{ app.name }}</span></button>
+          {%- endfor %}
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#stonefruit"><img src="{{ '/assets/icons/stonefruit.svg' | relative_url }}" alt=""><span>StoneFruit</span></button>
+          <div class="gl-menu__separator" role="separator"></div>
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#notes"><img src="{{ '/glacier-ui/src/icons/edit.svg' | relative_url }}" alt=""><span>Notes</span></button>
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#bluesky"><img src="{{ '/assets/icons/bluesky.svg' | relative_url }}" alt=""><span>Bluesky</span></button>
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#utilities"><img src="{{ '/glacier-ui/src/icons/folder.svg' | relative_url }}" alt=""><span>Utilities</span></button>
+          <div class="gl-menu__separator" role="separator"></div>
+          <a class="gl-menu__item" role="menuitem" href="https://github.com/radiocolin"><img src="{{ '/glacier-ui/src/icons/web-browser.svg' | relative_url }}" alt=""><span>GitHub</span></a>
+          <a class="gl-menu__item" role="menuitem" href="{{ '/feed.xml' | relative_url }}"><img src="{{ '/glacier-ui/src/icons/web-browser.svg' | relative_url }}" alt=""><span>RSS</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="gl-panel__tasks"></div>
+    <time class="gl-panel__clock"></time>
+  </footer>
+</div>

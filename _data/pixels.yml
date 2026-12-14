@@ -1,0 +1,12 @@
+# Tidbyt renders in /assets/img/tronbyt/, shown on the desktop's pixel display.
+- { file: indego, name: Indego Tracker }
+- { file: septatransit, name: SEPTA Transit }
+- { file: trolley_detector, name: Trolley Detector }
+- { file: tights-weather, name: Tights Weather }
+- { file: relay_fm_live, name: Relay Live }
+- { file: wxpn_now_playing, name: WXPN Now Playing }
+- { file: septaregionalrail, name: SEPTA Regional Rail }
+- { file: penndot_signs, name: PennDOT Signs }
+- { file: jellyfinshowtime, name: Jellyfin Showtime }
+- { file: ha_calendar, name: HA Calendar }
+- { file: frinkiac, name: Frinkiac }

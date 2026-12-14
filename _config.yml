@@ -15,3 +15,20 @@ plugins:
   - jekyll-sitemap
 
 permalink: /blog/:title/
+
+defaults:
+  - scope: { type: posts }
+    values: { open: [notes] }
+
+exclude:
+  - glacier-ui/demo
+  - glacier-ui/tools
+  - glacier-ui/index.html
+  - glacier-ui/README.md
+  - glacier-ui/CHANGELOG.md
+  - glacier-ui/CLAUDE.md
+  - glacier-ui/package.json
+  - glacier-ui/package-lock.json
+  - docker-compose.yml
+  - Gemfile
+  - Gemfile.lock

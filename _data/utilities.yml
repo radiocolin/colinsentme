@@ -1,0 +1,14 @@
+- name: Image Paste Fix
+  icon: /assets/img/ImagePasteFix-icon.png
+  description: fixes broken image pastes from Google and Bluesky on macOS
+  github: https://github.com/radiocolin/image-paste-fix
+  download: https://github.com/radiocolin/image-paste-fix/releases/latest/download/ImagePasteFix.zip
+- name: Beacon
+  icon: /assets/img/beacon-icon.png
+  description: control your Kuando Busylight via UI, Shortcuts, or HTTP
+  github: https://github.com/radiocolin/Beacon
+  download: https://github.com/radiocolin/Beacon/releases/download/rel-1.0/Beacon.zip
+- name: Gazette
+  emoji: "🗞️"
+  description: read your Gmail newsletters in NetNewsWire
+  github: https://github.com/radiocolin/Gazette/
