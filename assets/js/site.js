@@ -108,7 +108,7 @@ const loadTurnstile = () =>
     s.onload = () => resolve(window.turnstile);
     s.onerror = () => {
       turnstile = null;
-      reject(new Error('turnstile'));
+      reject(new Error('challenge'));
     };
     document.head.append(s);
   }));
@@ -132,7 +132,7 @@ document.addEventListener('gl-mail-send', (e) => {
               e.detail.message.token = token;
               resolve();
             },
-            'error-callback': () => reject(new Error('turnstile')),
+            'error-callback': () => reject(new Error('challenge')),
           });
         }),
     ),
