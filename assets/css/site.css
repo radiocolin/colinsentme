@@ -200,15 +200,16 @@
 }
 
 @media (max-width: 1100px) {
-  /* Too narrow for side by side: the headliners overlap, Wheelie in front. */
+  /* Too narrow for side by side: the headliners overlap, Wheelie in front,
+     a little left of centre (clear of the corner widgets). */
   #bayou {
     justify-self: center;
-    margin: 0 80px 48px 0;
+    margin: 0 200px 48px 0;
   }
 
   #wheelie {
     justify-self: center;
-    margin: 48px 0 0 80px;
+    margin: 48px 120px 0 80px;
   }
 }
 
