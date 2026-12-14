@@ -133,13 +133,47 @@
 }
 
 .utilities-window {
-  width: 560px;
+  width: 460px;
+}
+
+/* Utilities: two-line rows, name over description. */
+.utilities__list td {
+  padding-block: 6px;
+  white-space: normal;
+}
+
+.utilities__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.utilities__item > span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.utilities__item > span > span {
+  color: var(--gl-text-muted);
+  font-size: var(--gl-font-size-small);
+}
+
+[aria-selected="true"] .utilities__item > span > span {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.utilities__icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
 }
 
 .utilities__emoji {
   display: inline-grid;
   place-items: center;
-  font-size: 16px;
+  font-size: 26px;
   line-height: 1;
 }
 
@@ -147,7 +181,7 @@
   display: flex;
   justify-content: flex-end;
   gap: 8px;
-  padding: 10px 0 12px;
+  padding: 12px 0;
 }
 
 /* The pixel display sits in the desktop's top-right corner. */

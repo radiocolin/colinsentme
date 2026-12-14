@@ -71,12 +71,15 @@
   {%- capture body %}
     <div class="gl-listview-frame">
       <table class="gl-listview utilities__list" aria-label="Utilities">
-        <thead><tr><th style="width: 38%">Name</th><th>Description</th></tr></thead>
         <tbody>
           {%- for u in site.data.utilities %}
           <tr{% if forloop.first %} aria-selected="true"{% endif %} data-github="{{ u.github }}" data-download="{{ u.download }}">
-            <td><span class="gl-listview__label">{% if u.icon %}<img class="gl-icon" src="{{ u.icon | relative_url }}" alt="">{% else %}<span class="gl-icon utilities__emoji" aria-hidden="true">{{ u.emoji }}</span>{% endif %}{{ u.name }}</span></td>
-            <td>{{ u.description }}</td>
+            <td>
+              <span class="utilities__item">
+                {%- if u.icon %}<img class="utilities__icon" src="{{ u.icon | relative_url }}" alt="">{% else %}<span class="utilities__icon utilities__emoji" aria-hidden="true">{{ u.emoji }}</span>{% endif %}
+                <span><b>{{ u.name }}</b><span>{{ u.description }}</span></span>
+              </span>
+            </td>
           </tr>
           {%- endfor %}
         </tbody>
