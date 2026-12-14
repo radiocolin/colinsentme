@@ -3,6 +3,7 @@ import '../../glacier-ui/src/extras/pixel-display.js';
 import '../../glacier-ui/src/extras/pebble/app.js';
 import '../../glacier-ui/src/extras/bluesky/bluesky.js';
 import '../../glacier-ui/src/extras/notes/notes.js';
+import '../../glacier-ui/src/extras/mail/mail.js';
 
 // A phone starts on its home screen (the headliners are its first icons)
 // rather than with one window stacked on another.
@@ -94,4 +95,46 @@ document.addEventListener('gl-activate', (e) => {
     leave(off);
     off.querySelector('button').focus();
   }
+});
+
+// Mail: each message carries a fresh Cloudflare Turnstile token (an invisible
+// check), which workers.colinsent.me/contact verifies before sending.
+let turnstile;
+const loadTurnstile = () =>
+  (turnstile ??= new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = () => resolve(window.turnstile);
+    s.onerror = () => {
+      turnstile = null;
+      reject(new Error('turnstile'));
+    };
+    document.head.append(s);
+  }));
+
+let challenge;
+document.addEventListener('gl-mail-send', (e) => {
+  const app = e.target;
+  e.detail.wait(
+    loadTurnstile().then(
+      (ts) =>
+        new Promise((resolve, reject) => {
+          if (!challenge) {
+            challenge = document.createElement('div');
+            challenge.className = 'site-turnstile';
+            app.append(challenge);
+          }
+          if (challenge.dataset.id) ts.remove(challenge.dataset.id);
+          challenge.dataset.id = ts.render(challenge, {
+            sitekey: app.dataset.turnstileSitekey,
+            callback: (token) => {
+              e.detail.message.token = token;
+              resolve();
+            },
+            'error-callback': () => reject(new Error('turnstile')),
+          });
+        }),
+    ),
+  );
 });

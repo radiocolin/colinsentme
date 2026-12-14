@@ -8,6 +8,7 @@
     <button class="gl-desktop-icon" data-gl-launch="#stonefruit"><img class="gl-icon gl-icon--48" src="{{ '/assets/icons/stonefruit.svg' | relative_url }}" alt=""><span>StoneFruit</span></button>
     <button class="gl-desktop-icon" data-gl-launch="#notes"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/edit.svg' | relative_url }}" alt=""><span>Notes</span></button>
     <button class="gl-desktop-icon" data-gl-launch="#bluesky"><img class="gl-icon gl-icon--48" src="{{ '/assets/icons/bluesky.svg' | relative_url }}" alt=""><span>Bluesky</span></button>
+    <button class="gl-desktop-icon" data-gl-launch="#mail"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/mail.svg' | relative_url }}" alt=""><span>Mail</span></button>
     <button class="gl-desktop-icon" data-gl-launch="#resume"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/document.svg' | relative_url }}" alt=""><span>Résumé</span></button>
     <button class="gl-desktop-icon" data-gl-dashboard-toggle="#dashboard"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/dashboard.svg' | relative_url }}" alt=""><span>Dashboard</span></button>
     <button class="gl-desktop-icon" data-gl-launch="#utilities"><img class="gl-icon gl-icon--48" src="{{ '/glacier-ui/src/icons/folder.svg' | relative_url }}" alt=""><span>Utilities</span></button>
@@ -172,6 +173,11 @@
   {% include window.html id="resume" title="Résumé" icon="/glacier-ui/src/icons/document.svg" body=body toolbar=toolbar class="resume-window" %}
 
   {%- capture body %}
+    <div data-gl-app="mail" data-gl-endpoint="https://workers.colinsent.me/contact" data-gl-to="Colin Weir" data-turnstile-sitekey="0x4AAAAAAGvqfrBIWMyZsY4V"></div>
+  {%- endcapture %}
+  {% include window.html id="mail" title="Mail" icon="/glacier-ui/src/icons/mail.svg" body=body class="mail-window" %}
+
+  {%- capture body %}
     <fieldset class="gl-group appearance">
       <legend>Color scheme</legend>
       <label class="gl-check"><input type="radio" name="scheme" value="glacier" data-gl-scheme-select> Glacier</label>
@@ -194,6 +200,7 @@
           <div class="gl-menu__separator" role="separator"></div>
           <button class="gl-menu__item" role="menuitem" data-gl-launch="#notes"><img src="{{ '/glacier-ui/src/icons/edit.svg' | relative_url }}" alt=""><span>Notes</span></button>
           <button class="gl-menu__item" role="menuitem" data-gl-launch="#bluesky"><img src="{{ '/assets/icons/bluesky.svg' | relative_url }}" alt=""><span>Bluesky</span></button>
+          <button class="gl-menu__item" role="menuitem" data-gl-launch="#mail"><img src="{{ '/glacier-ui/src/icons/mail.svg' | relative_url }}" alt=""><span>Mail</span></button>
           <button class="gl-menu__item" role="menuitem" data-gl-launch="#resume"><img src="{{ '/glacier-ui/src/icons/document.svg' | relative_url }}" alt=""><span>Résumé</span></button>
           <button class="gl-menu__item" role="menuitem" data-gl-launch="#utilities"><img src="{{ '/glacier-ui/src/icons/folder.svg' | relative_url }}" alt=""><span>Utilities</span></button>
           <button class="gl-menu__item" role="menuitem" data-gl-dashboard-toggle="#dashboard"><img src="{{ '/glacier-ui/src/icons/dashboard.svg' | relative_url }}" alt=""><span>Dashboard</span></button>

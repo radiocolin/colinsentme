@@ -379,6 +379,21 @@
   font-size: 1.6em;
 }
 
+.mail-window {
+  width: 640px;
+  height: 520px;
+}
+
+.mail-window > .gl-window__body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.mail-window [data-gl-app="mail"] {
+  flex: 1;
+}
+
 .appearance-window {
   width: 280px;
 }
@@ -471,6 +486,7 @@
   }
 
   .app-window,
+  .mail-window,
   .appearance-window,
   .resume-window,
   .stonefruit-window,
