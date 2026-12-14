@@ -6,6 +6,7 @@
   website: https://bayouapp.space/
   appstore: https://apple.co/4tETTnc
   shots: 3
+  mac_shots: 3
   hero: true
 - id: wheelie
   name: Wheelie

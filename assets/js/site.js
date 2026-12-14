@@ -39,3 +39,59 @@ document.addEventListener('click', (e) => {
   a.target = '_blank';
   a.rel = 'noopener';
 });
+
+// Résumé: zoom and print; nothing in it can be edited.
+const resume = document.querySelector('#resume');
+resume?.querySelector('[data-resume="zoom"]')?.addEventListener('change', (e) => {
+  resume.querySelector('.resume-sheet').style.zoom = e.target.value;
+});
+resume?.querySelector('[data-resume="print"]')?.addEventListener('click', () => {
+  document.documentElement.classList.add('is-printing-resume');
+  print();
+});
+addEventListener('afterprint', () => document.documentElement.classList.remove('is-printing-resume'));
+
+// Leaving the desktop: Exit to DOS and Shut down. Each screen covers the
+// desktop and makes it inert until you come back.
+const desktop = document.querySelector('.gl-desktop');
+const leave = (screen) => {
+  for (const m of document.querySelectorAll('.gl-menu:not([hidden])')) m.hidden = true;
+  desktop.inert = true;
+  screen.hidden = false;
+};
+const back = (screen) => {
+  screen.hidden = true;
+  desktop.inert = false;
+};
+
+const dos = document.querySelector('.site-dos');
+const dosLog = dos.querySelector('.site-dos__log');
+const dosInput = dos.querySelector('.site-dos__input');
+const openDos = () => {
+  dosLog.textContent = '';
+  dosInput.value = '';
+  leave(dos);
+  dosInput.focus();
+};
+dos.addEventListener('pointerup', () => dosInput.focus());
+dosInput.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const cmd = dosInput.value.trim();
+  dosInput.value = '';
+  if (cmd.toLowerCase() === 'colin') return back(dos);
+  dosLog.textContent += `C:\\>${cmd}\n${cmd ? 'Bad command or file name\n\n' : ''}`;
+  dos.scrollTop = dos.scrollHeight;
+});
+
+const off = document.querySelector('.site-off');
+off.querySelector('button').addEventListener('click', () => back(off));
+
+// Menus announce the chosen item on their menubar.
+document.addEventListener('gl-activate', (e) => {
+  const site = e.detail?.item?.dataset.site;
+  if (site === 'dos') openDos();
+  if (site === 'shutdown') {
+    leave(off);
+    off.querySelector('button').focus();
+  }
+});

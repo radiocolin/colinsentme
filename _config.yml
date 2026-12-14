@@ -3,7 +3,7 @@ description: Colin Weir makes apps. Bayou is a deeply native Bluesky client. Whe
 author: Colin Weir
 baseurl: ""
 url: "https://colinsent.me"
-image: /img/og-image.png
+image: /assets/img/og-image.png
 
 markdown: kramdown
 kramdown:

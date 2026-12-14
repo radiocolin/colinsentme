@@ -30,17 +30,34 @@
           <h2 class="app-about__name">{{ app.name }}</h2>
           <p class="app-about__tagline">{{ app.tagline }}</p>
           <div class="app-about__links">
-            {%- if app.appstore %}<a class="app-about__store" href="{{ app.appstore }}"><img src="{{ '/assets/img/app-store-badge.svg' | relative_url }}" alt="Download on the App Store"></a>{% endif %}
+            {%- if app.appstore %}<a class="gl-button gl-button--default" href="{{ app.appstore }}">App Store</a>{% endif %}
             {%- if app.website %}<a class="gl-button" href="{{ app.website }}">Website</a>{% endif %}
           </div>
         </div>
       </div>
-      {%- if app.shots %}
+      {%- capture shots %}
       <div class="app-about__shots">
         {%- for i in (1..app.shots) %}
         <img src="{{ '/assets/img/shots/' | append: app.id | append: '-' | append: i | append: '.webp' | relative_url }}" alt="" width="400" height="869">
         {%- endfor %}
       </div>
+      {%- endcapture %}
+      {%- if app.mac_shots %}
+      <div class="gl-tabs app-about__tabs">
+        <div class="gl-tabs__list" role="tablist" aria-label="Screenshots">
+          <button class="gl-tab" role="tab" id="{{ app.id }}-tab-ios" aria-controls="{{ app.id }}-ios" aria-selected="true">iPhone</button>
+          <button class="gl-tab" role="tab" id="{{ app.id }}-tab-mac" aria-controls="{{ app.id }}-mac">Mac</button>
+        </div>
+        <div class="gl-tabs__panel" role="tabpanel" id="{{ app.id }}-ios" aria-labelledby="{{ app.id }}-tab-ios">{{ shots }}</div>
+        <div class="gl-tabs__panel" role="tabpanel" id="{{ app.id }}-mac" aria-labelledby="{{ app.id }}-tab-mac" hidden>
+          <div class="app-about__mac">
+            {%- for i in (1..app.mac_shots) %}
+            <img src="{{ '/assets/img/shots/' | append: app.id | append: '-mac-' | append: i | append: '.webp' | relative_url }}" alt="" width="890" height="812">
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
+      {%- elsif app.shots %}{{ shots }}
       {%- endif %}
     </div>
   {%- endcapture %}
@@ -104,14 +121,43 @@
     <section data-gl-widget="monitor"></section>
   </div>
 
+  {%- capture toolbar %}
+  <div class="gl-toolbar resume-toolbar" role="toolbar" aria-label="Formatting">
+    <button class="gl-toolbar__button" data-resume="print"><img class="gl-icon" src="{{ '/glacier-ui/src/icons/print.svg' | relative_url }}" alt="">Print</button>
+    <span class="gl-toolbar__separator" role="separator"></span>
+    <div class="gl-combo resume-font"><select aria-label="Font" disabled><option>Noto Sans</option></select></div>
+    <div class="gl-combo resume-size"><select aria-label="Size" disabled><option>11</option></select></div>
+    <span class="gl-toolbar__separator" role="separator"></span>
+    <button class="gl-toolbar__button resume-glyph resume-glyph--bold" aria-label="Bold" disabled>B</button>
+    <button class="gl-toolbar__button resume-glyph resume-glyph--italic" aria-label="Italic" disabled>I</button>
+    <button class="gl-toolbar__button resume-glyph resume-glyph--underline" aria-label="Underline" disabled>U</button>
+    <span class="gl-toolbar__separator" role="separator"></span>
+    <button class="gl-toolbar__button resume-align resume-align--left" aria-label="Align left" disabled></button>
+    <button class="gl-toolbar__button resume-align resume-align--center" aria-label="Center" disabled></button>
+    <button class="gl-toolbar__button resume-align resume-align--right" aria-label="Align right" disabled></button>
+    <button class="gl-toolbar__button resume-align resume-align--justify" aria-label="Justify" disabled></button>
+    <span class="gl-spacer"></span>
+    <div class="gl-combo resume-zoom">
+      <select aria-label="Zoom" data-resume="zoom">
+        <option value="0.75">75%</option>
+        <option value="1" selected>100%</option>
+        <option value="1.25">125%</option>
+        <option value="1.5">150%</option>
+      </select>
+    </div>
+  </div>
+  {%- endcapture %}
   {%- capture body %}
     <div class="gl-pageview">
-      <article class="gl-paper resume">
+      <div class="resume-sheet">
+        <div class="resume-ruler" aria-hidden="true"></div>
+        <article class="gl-paper resume">
 {% include resume.html %}
-      </article>
+        </article>
+      </div>
     </div>
   {%- endcapture %}
-  {% include window.html id="resume" title="Résumé" icon="/glacier-ui/src/icons/document.svg" body=body class="resume-window" %}
+  {% include window.html id="resume" title="Résumé" icon="/glacier-ui/src/icons/document.svg" body=body toolbar=toolbar class="resume-window" %}
 
   {%- capture body %}
     <fieldset class="gl-group appearance">
@@ -143,10 +189,23 @@
           <div class="gl-menu__separator" role="separator"></div>
           <a class="gl-menu__item" role="menuitem" href="https://github.com/radiocolin"><img src="{{ '/glacier-ui/src/icons/web-browser.svg' | relative_url }}" alt=""><span>GitHub</span></a>
           <a class="gl-menu__item" role="menuitem" href="{{ '/feed.xml' | relative_url }}"><img src="{{ '/glacier-ui/src/icons/web-browser.svg' | relative_url }}" alt=""><span>RSS</span></a>
+          <div class="gl-menu__separator" role="separator"></div>
+          <button class="gl-menu__item site-desktop-only" role="menuitem" data-site="dos"><img src="{{ '/glacier-ui/src/icons/terminal.svg' | relative_url }}" alt=""><span>Exit to DOS</span></button>
+          <button class="gl-menu__item" role="menuitem" data-site="shutdown"><img src="{{ '/glacier-ui/src/icons/power.svg' | relative_url }}" alt=""><span>Shut down</span></button>
         </div>
       </div>
     </nav>
     <div class="gl-panel__tasks"></div>
     <time class="gl-panel__clock"></time>
   </footer>
+</div>
+
+<div class="site-dos" hidden>
+  <pre class="site-dos__log"></pre>
+  <label class="site-dos__line"><span>C:\&gt;</span><input class="site-dos__input" aria-label="C:\&gt;" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+</div>
+
+<div class="site-off" hidden>
+  <p>You can now safely turn off your computer.</p>
+  <button class="site-off__power" aria-label="Power"></button>
 </div>

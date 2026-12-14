@@ -6,6 +6,9 @@
   <script>try { document.documentElement.dataset.glScheme = localStorage.getItem('gl-scheme') || 'glacier'; } catch {}</script>
   {% seo %}
   {% feed_meta %}
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/favicon.png' | relative_url }}" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
   <link rel="stylesheet" href="{{ '/glacier-ui/src/glacier.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
   <script type="module" src="{{ '/assets/js/site.js' | relative_url }}"></script>
