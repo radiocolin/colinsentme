@@ -46,11 +46,23 @@
       <div class="gl-tabs app-about__tabs">
         <div class="gl-tabs__list" role="tablist" aria-label="Screenshots">
           <button class="gl-tab" role="tab" id="{{ app.id }}-tab-ios" aria-controls="{{ app.id }}-ios" aria-selected="true">iPhone</button>
+          {%- if app.ipad_shots %}
+          <button class="gl-tab" role="tab" id="{{ app.id }}-tab-ipad" aria-controls="{{ app.id }}-ipad">iPad</button>
+          {%- endif %}
           <button class="gl-tab" role="tab" id="{{ app.id }}-tab-mac" aria-controls="{{ app.id }}-mac">Mac</button>
         </div>
         <div class="gl-tabs__panel" role="tabpanel" id="{{ app.id }}-ios" aria-labelledby="{{ app.id }}-tab-ios">{{ shots }}</div>
+        {%- if app.ipad_shots %}
+        <div class="gl-tabs__panel" role="tabpanel" id="{{ app.id }}-ipad" aria-labelledby="{{ app.id }}-tab-ipad" hidden>
+          <div class="app-about__strip">
+            {%- for i in (1..app.ipad_shots) %}
+            <img src="{{ '/assets/img/shots/' | append: app.id | append: '-ipad-' | append: i | append: '.webp' | relative_url }}" alt="" width="600" height="800">
+            {%- endfor %}
+          </div>
+        </div>
+        {%- endif %}
         <div class="gl-tabs__panel" role="tabpanel" id="{{ app.id }}-mac" aria-labelledby="{{ app.id }}-tab-mac" hidden>
-          <div class="app-about__mac">
+          <div class="app-about__strip">
             {%- for i in (1..app.mac_shots) %}
             <img src="{{ '/assets/img/shots/' | append: app.id | append: '-mac-' | append: i | append: '.webp' | relative_url }}" alt="" width="890" height="812">
             {%- endfor %}

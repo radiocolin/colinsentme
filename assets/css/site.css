@@ -63,7 +63,7 @@
 }
 
 /* Both panels share one cell, so switching tabs doesn't resize the window;
-   the Mac shots scroll sideways at the iPhone shots' height. */
+   the iPad and Mac shots scroll sideways at the iPhone shots' height. */
 .app-about__tabs {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -79,7 +79,7 @@
   visibility: hidden;
 }
 
-.app-about__mac {
+.app-about__strip {
   position: absolute;
   inset: 10px;
   display: flex;
@@ -88,7 +88,7 @@
   scroll-snap-type: x mandatory;
 }
 
-.app-about__mac img {
+.app-about__strip img {
   flex: none;
   height: 100%;
   width: auto;
