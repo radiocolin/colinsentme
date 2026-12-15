@@ -79,7 +79,7 @@
 
   {%- capture body %}
     <div data-gl-app="pebble" data-gl-src="{{ '/assets/stonefruit/faces.json' | relative_url }}" data-gl-location="39.9526,-75.1652" data-gl-label="Pebble" data-gl-max-scale="1.5"></div>
-    <div class="stonefruit-source"><p>StoneFruit lets you run PebbleOS on an Apple Watch, and comes with some fun watch faces.</p><a class="gl-button" href="https://github.com/radiocolin/StoneFruit">GitHub</a></div>
+    <div class="stonefruit-source"><p>StoneFruit lets you run PebbleOS on an Apple Watch, and comes with some fun watch faces.</p><a class="gl-button" href="https://github.com/radiocolin/StoneFruit">GitHub<span class="stonefruit-stars" data-stars="radiocolin/StoneFruit" hidden></span></a></div>
   {%- endcapture %}
   {% include window.html id="stonefruit" title="StoneFruit" icon="/assets/icons/stonefruit.svg" body=body class="stonefruit-window" %}
 

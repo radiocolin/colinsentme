@@ -22,6 +22,24 @@ utilities?.addEventListener('gl-select', (e) => {
   }
 });
 
+// StoneFruit: the GitHub button shows the repo's star count, fetched the first
+// time the window is on screen. Without an answer it's just the button.
+const stars = document.querySelector('[data-stars]');
+if (stars)
+  new IntersectionObserver(async ([entry], seen) => {
+    if (!entry.isIntersecting) return;
+    seen.disconnect();
+    try {
+      const res = await fetch(`https://api.github.com/repos/${stars.dataset.stars}`);
+      const { stargazers_count: count } = await res.json();
+      if (!res.ok || !Number.isFinite(count)) return;
+      stars.textContent = `★ ${count.toLocaleString()}`;
+      stars.setAttribute('aria-label', `${count} stars`);
+      stars.setAttribute('role', 'img');
+      stars.hidden = false;
+    } catch {}
+  }).observe(stars.parentElement);
+
 // Notes owns the address bar while it's open; closing it goes back home.
 const notes = document.querySelector('#notes');
 const siteTitle = document.querySelector('meta[property="og:site_name"]')?.content ?? document.title;

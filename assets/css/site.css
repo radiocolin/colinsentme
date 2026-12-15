@@ -211,6 +211,10 @@
   flex: none;
 }
 
+.stonefruit-stars {
+  margin-left: 8px;
+}
+
 .notes-window > .gl-window__body,
 .bluesky-window > .gl-window__body {
   display: flex;
