@@ -10,8 +10,9 @@
   padding: var(--edge) calc(var(--widgets) + var(--edge)) calc(var(--gl-panel-height) + var(--edge)) calc(var(--icons) + var(--edge));
 }
 
-@media (min-height: 1210px) {
-  .gl-desktop { --icons: 104px; }
+/* Mail starts the second column, where the first has room for the rest. */
+@media (min-width: 641px) and (min-height: 794px) {
+  .site-column { grid-row: 1; }
 }
 
 @media (max-height: 689px) {
@@ -48,7 +49,7 @@
   }
 
   .utilities-window {
-    width: 480px;
+    width: 520px;
   }
 }
 
