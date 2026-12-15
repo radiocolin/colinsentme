@@ -32,6 +32,17 @@ notes?.addEventListener('gl-close', () => {
   }
 });
 
+// A link to one app (/stonefruit/, from links/) opens just its window; closing
+// that window goes back home.
+const linked = location.pathname;
+if (linked !== '/')
+  for (const win of document.querySelectorAll('.gl-window:not([hidden]):not(#notes)'))
+    win.addEventListener('gl-close', () => {
+      if (location.pathname !== linked) return;
+      history.replaceState({}, '', '/');
+      document.title = siteTitle;
+    });
+
 // Links to other sites open in a new tab, including ones added later
 // (Bluesky posts, links inside notes).
 document.addEventListener('click', (e) => {
