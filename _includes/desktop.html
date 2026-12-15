@@ -1,5 +1,5 @@
 {%- assign posts = site.posts -%}
-<div class="gl-desktop">
+<div class="gl-desktop{% if page.open.size > 1 %} is-cascaded{% endif %}">
 
   <nav class="gl-desktop__icons" aria-label="Desktop">
     {%- for app in site.data.apps %}
@@ -24,7 +24,7 @@
 
   {%- for app in site.data.apps %}
   {%- capture body %}
-    <div class="app-about{% if app.hero %} app-about--hero{% endif %}">
+    <div class="app-about">
       <div class="app-about__head">
         <img class="app-about__icon" src="{{ app.icon | relative_url }}" alt="" width="84" height="84">
         <div>
@@ -78,7 +78,7 @@
   {%- endfor %}
 
   {%- capture body %}
-    <div data-gl-app="pebble" data-gl-src="{{ '/assets/stonefruit/faces.json' | relative_url }}" data-gl-location="39.9526,-75.1652" data-gl-label="Pebble"></div>
+    <div data-gl-app="pebble" data-gl-src="{{ '/assets/stonefruit/faces.json' | relative_url }}" data-gl-location="39.9526,-75.1652" data-gl-label="Pebble" data-gl-max-scale="1.5"></div>
     <div class="stonefruit-source"><p>StoneFruit lets you run PebbleOS on an Apple Watch, and comes with some fun watch faces.</p><a class="gl-button" href="https://github.com/radiocolin/StoneFruit">GitHub</a></div>
   {%- endcapture %}
   {% include window.html id="stonefruit" title="StoneFruit" icon="/assets/icons/stonefruit.svg" body=body class="stonefruit-window" %}
