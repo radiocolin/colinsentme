@@ -1,5 +1,5 @@
 {%- assign posts = site.posts -%}
-<div class="gl-desktop{% if page.open.size > 1 %} is-cascaded{% endif %}">
+<div class="gl-desktop{% if page.open.size > 1 %} is-home{% endif %}" data-gl-cascade>
 
   <nav class="gl-desktop__icons" aria-label="Desktop">
     {%- for app in site.data.apps %}
@@ -74,7 +74,7 @@
       {%- endif %}
     </div>
   {%- endcapture %}
-  {% include window.html id=app.id title=app.name icon=app.icon body=body class="app-window" %}
+  {% include window.html id=app.id title=app.name icon=app.icon body=body class="app-window gl-window--fill" %}
   {%- endfor %}
 
   {%- capture body %}
@@ -95,7 +95,7 @@
       <article class="gl-notes__doc">{% if page.layout == 'post' %}{{ content }}{% endif %}</article>
     </div>
   {%- endcapture %}
-  {% include window.html id="notes" title="Notes" icon="/glacier-ui/src/icons/edit.svg" body=body class="notes-window" %}
+  {% include window.html id="notes" title="Notes" icon="/glacier-ui/src/icons/edit.svg" body=body class="notes-window gl-window--fill" %}
 
   {%- capture body %}
     <div data-gl-app="bluesky" data-gl-handle="colin.hoagie.fun"></div>
@@ -170,7 +170,7 @@
       </div>
     </div>
   {%- endcapture %}
-  {% include window.html id="resume" title="Résumé" icon="/glacier-ui/src/icons/document.svg" body=body toolbar=toolbar class="resume-window" %}
+  {% include window.html id="resume" title="Résumé" icon="/glacier-ui/src/icons/document.svg" body=body toolbar=toolbar class="resume-window gl-window--fill" %}
 
   {%- capture body %}
     <div data-gl-app="mail" data-gl-endpoint="https://workers.colinsent.me/contact" data-gl-to="Colin Weir" data-turnstile-sitekey="0x4AAAAAAGvqfrBIWMyZsY4V"></div>

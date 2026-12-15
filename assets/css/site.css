@@ -1,7 +1,7 @@
 /* colinsent.me: placement and the app windows. Everything else is Glacier. */
 
-/* The open desktop, between the icons and the widgets, is the content box, and
-   every app window fills it. The icons take as many 96px columns as the
+/* The open desktop, between the icons and the widgets, is the content box; the
+   big app windows fill it. The icons take as many 96px columns as the
    height calls for. */
 .gl-desktop {
   --edge: 16px;
@@ -23,23 +23,40 @@
   .gl-desktop { --widgets: 0px; }
 }
 
-/* Sized up front rather than by their content: Safari doesn't re-centre a
-   window that grows after it's first shown. */
+/* Home opens Wheelie a step in front of Bayou. Opening a window again sets
+   its own step (see Glacier's window.js). */
+.gl-desktop.is-home > #wheelie {
+  --gl-cascade: 32px;
+}
+
+/* The rest fit their content. Sized up front where that content loads late:
+   Safari doesn't re-centre a window that grows after it's first shown. */
 @media (min-width: 641px) {
-  .gl-desktop > .gl-window:not(.appearance-window) {
-    --step: 0px;
-    place-self: start;
-    width: calc(100% - var(--step));
-    height: calc(100dvh - var(--gl-panel-height) - 2 * var(--edge) - var(--step));
+  .stonefruit-window {
+    width: 560px;
+    height: 580px;
   }
 
-  /* Home: the two headliners share the space, Wheelie a step in front. */
-  .gl-desktop.is-cascaded > :is(#bayou, #wheelie) {
-    --step: 40px;
+  .mail-window {
+    width: 640px;
+    height: 520px;
   }
 
-  .gl-desktop.is-cascaded > #wheelie {
-    margin: var(--step) 0 0 var(--step);
+  .bluesky-window {
+    width: 600px;
+    height: calc(100dvh - var(--gl-panel-height) - 2 * var(--edge));
+  }
+
+  .utilities-window {
+    width: 480px;
+  }
+}
+
+/* Room for the watch at one and a half times its size. */
+@media (min-width: 1101px) and (min-height: 850px) and (min-resolution: 2dppx) {
+  .stonefruit-window {
+    width: 800px;
+    height: 780px;
   }
 }
 
@@ -163,6 +180,7 @@
 .stonefruit-window > .gl-window__body {
   display: flex;
   flex-direction: column;
+  padding-top: 4px;
 }
 
 .stonefruit-window [data-gl-app="pebble"] {
