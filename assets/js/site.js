@@ -1,4 +1,4 @@
-import { init } from '../../glacier-ui/src/glacier.js';
+import { init, focusWindow } from '../../glacier-ui/src/glacier.js';
 import '../../glacier-ui/src/extras/pixel-display.js';
 import '../../glacier-ui/src/extras/pebble/app.js';
 import '../../glacier-ui/src/extras/bluesky/bluesky.js';
@@ -11,6 +11,10 @@ if (matchMedia('(max-width: 640px)').matches && location.pathname === '/')
   for (const id of ['bayou', 'wheelie']) document.getElementById(id).hidden = true;
 
 init();
+
+// Home starts with Wheelie in front, so Bayou's title bar is the inactive one.
+const wheelie = document.querySelector('.is-home > #wheelie:not([hidden])');
+if (wheelie) focusWindow(wheelie);
 
 // Utilities: the buttons follow the selected row.
 const utilities = document.querySelector('.utilities__list');

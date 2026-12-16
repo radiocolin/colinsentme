@@ -24,10 +24,17 @@
   .gl-desktop { --widgets: 0px; }
 }
 
-/* Home opens Wheelie a step in front of Bayou. Opening a window again sets
-   its own step (see Glacier's window.js). */
-.gl-desktop.is-home > #wheelie {
-  --gl-cascade: 32px;
+/* Home opens Bayou and Wheelie as a pair: the same size, Wheelie a step right
+   and down in front. Together they fill the space. */
+@media (min-width: 641px) {
+  .gl-desktop.is-home > :is(#bayou, #wheelie) {
+    width: calc(100% - min(126px, 13%));
+    height: calc(100% - min(58px, 7%));
+  }
+
+  .gl-desktop.is-home > #bayou {
+    place-self: start;
+  }
 }
 
 /* The rest fit their content. Sized up front where that content loads late:
